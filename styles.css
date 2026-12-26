@@ -1360,7 +1360,12 @@ html.has-cursor .card { cursor: none; }
   border-radius: 0;
   background: none;
   box-shadow: none;
-  filter: drop-shadow(0 22px 28px var(--shadow));
+}
+
+/* the crop ends at mid-thigh, so it stands on the rule above the stats rather
+   than hanging in the air: -56px is that rule's margin-top on .stats */
+@media (min-width: 781px) {
+  .hero-photo.is-cutout { margin-bottom: -56px; }
 }
 
 @media (max-width: 780px) {
