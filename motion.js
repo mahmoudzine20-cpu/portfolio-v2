@@ -5,16 +5,18 @@
    leaning with the pointer, the skills cards drifting in 3D, the project cards
    straightening as they arrive.
 
-   Decoration only. GSAP and Lenis come from a CDN and every step checks that
-   they arrived, so a blocked request leaves the plain page site.js already
-   gives us. Reduced motion returns before anything here runs. */
+   Decoration only. GSAP and Lenis ship in assets/vendor and every step checks
+   that they arrived, so a blocked request leaves the plain page site.js already
+   gives us. Reduced motion keeps the page awake (clock, top bar, a small lean
+   under the pointer) but drops the intro, the smooth scrolling, the cursor and
+   the scroll scenes. */
 
 (function () {
   'use strict';
 
   var root = document.documentElement;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (still.matches) return;
+  var calm = still.matches;
 
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
@@ -148,6 +150,10 @@
     var name = document.querySelector('.hero-name');
     if (!fig || !stage) return;
 
+    /* calm mode keeps the lean, at a third of the travel, because it answers
+       the pointer instead of moving on its own */
+    var amp = calm ? 0.34 : 1;
+
     if (precise) {
       var raf = 0, rx = 0, ry = 0, curX = 0, curY = 0;
       function apply() {
@@ -159,10 +165,10 @@
         var r = stage.getBoundingClientRect();
         var nx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width / 2)));
         var ny = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-        ry = nx * 6;
-        rx = -ny * 4;
-        curX = nx * 8;
-        curY = ny * 5;
+        ry = nx * 6 * amp;
+        rx = -ny * 4 * amp;
+        curX = nx * 8 * amp;
+        curY = ny * 5 * amp;
         if (!raf) raf = window.requestAnimationFrame(apply);
       }, { passive: true });
       stage.addEventListener('pointerleave', function () {
@@ -172,7 +178,7 @@
     }
 
     /* the idle float, so it is alive without a pointer */
-    if (hasGsap) {
+    if (hasGsap && !calm) {
       gsap.to(fig, {
         y: -10,
         duration: 4.6,
@@ -272,16 +278,27 @@
   }
 
   /* ---------- go ---------- */
-  runIntro();
   startClock();
   startBar();
-  startCursor();
-  startLenis();
-  try { heroFigure(); } catch (e) {}
-  try { skillsStack(); } catch (e) {}
-  try { workCards(); } catch (e) {}
 
-  if (hasGsap) {
-    window.addEventListener('load', function () { ST.refresh(); });
+  if (calm) {
+    /* Reduced motion: nothing travels on its own, but the page is not dead.
+       The clock ticks, the top bar still reads the surface under it, the
+       counters site.js fills are already there, and the figure answers the
+       pointer. The intro is skipped rather than played. */
+    root.style.removeProperty('overflow');
+    var introEl = document.getElementById('intro');
+    if (introEl) introEl.classList.add('is-done');
+    try { heroFigure(); } catch (e) {}
+  } else {
+    runIntro();
+    startCursor();
+    startLenis();
+    try { heroFigure(); } catch (e) {}
+    try { skillsStack(); } catch (e) {}
+    try { workCards(); } catch (e) {}
+    if (hasGsap) {
+      window.addEventListener('load', function () { ST.refresh(); });
+    }
   }
 })();
