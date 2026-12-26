@@ -154,11 +154,15 @@
        the pointer instead of moving on its own */
     var amp = calm ? 0.34 : 1;
 
+    /* the lean goes on the picture, not the figure: GSAP owns the figure's own
+       transform (the idle float and the scroll scrub) and would overwrite it */
+    var leanEl = fig.querySelector('picture') || fig;
+
     if (precise) {
       var raf = 0, rx = 0, ry = 0, curX = 0, curY = 0;
       function apply() {
         raf = 0;
-        fig.style.transform = 'translateX(-50%) perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
+        leanEl.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
       }
       stage.addEventListener('pointermove', function (ev) {
         if (ev.pointerType === 'touch') return;
