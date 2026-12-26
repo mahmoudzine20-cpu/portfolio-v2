@@ -617,6 +617,54 @@ html:not(.js) .meter i { width: var(--w); }
 }
 .contact-rows a:hover { border-color: currentColor; color: var(--glow); }
 
+/* ---------- contact icons ---------- */
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.6vw, 14px);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.contact-icons a {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 12.5vw, 56px);
+  height: clamp(46px, 12.5vw, 56px);
+  border: 1px solid var(--cur-line);
+  border-radius: 50%;
+  color: inherit;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+.contact-icons svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+.contact-icons .ico-mail rect,
+.contact-icons .ico-mail path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-icons a:hover,
+.contact-icons a:focus-visible {
+  color: var(--glow);
+  border-color: var(--glow);
+  transform: translateY(-3px);
+}
+.contact-cv { margin-top: clamp(20px, 3vw, 28px); }
+.contact-cv a {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  border-bottom: 1px solid var(--cur-line);
+  padding-bottom: 3px;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+.contact-cv a:hover { opacity: 1; border-color: currentColor; }
+.contact-icons--sm { margin-top: clamp(22px, 3vw, 30px); }
+.contact-icons--sm a { width: 36px; height: 36px; }
+.contact-icons--sm svg { width: 15px; height: 15px; }
+
 .contact-band { margin-top: clamp(40px, 7vw, 90px); border-bottom: 0; }
 .contact-band .band-track {
   color: var(--glow);
