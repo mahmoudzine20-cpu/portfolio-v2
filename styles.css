@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Anton";
+  src: url("assets/anton-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
    Mahmoud Zain — portfolio
    Dark violet and off-white editorial. Heavy condensed display, monospace
