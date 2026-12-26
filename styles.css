@@ -732,7 +732,7 @@ html:not(.js) .meter i { width: var(--w); }
   .nav-pill a { padding: 6px 9px; font-size: 9.5px; }
   .bar-name { font-size: 10px; }
   .hero-name { font-size: min(16.3vw, calc((100vw - 40px) / 5.6)); }
-  .hero-figure { height: 56vh; }
+  .hero-figure { top: calc(50% + 48px); bottom: auto; height: 32vh; }
   .lab--b, .lab--e { display: none; }
   .lab--a { top: 2%; }
   .lab--c { bottom: 20%; }
