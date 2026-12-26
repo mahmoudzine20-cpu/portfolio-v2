@@ -272,14 +272,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: min(84vh, 700px);
+  height: min(74vh, 620px);
   margin: 0;
   pointer-events: none;
 }
 .hero-figure img {
   height: 100%;
   width: auto;
-  filter: drop-shadow(0 24px 40px rgba(13, 11, 22, 0.22));
+  filter: drop-shadow(0 18px 26px rgba(13, 11, 22, 0.14));
 }
 .hero-figure picture { display: block; height: 100%; }
 
@@ -345,8 +345,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- 01 about ---------- */
 .about { padding-block: clamp(72px, 11vw, 150px); }
 .statement {
-  max-width: 30ch;
-  font-size: clamp(19px, 2.5vw, 34px);
+  max-width: 36ch;
+  font-size: clamp(18px, 2.15vw, 29px);
   line-height: 1.34;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -408,9 +408,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .mini {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(300px, 88%);
+  width: min(258px, 84%);
   padding: 12px 14px 14px;
   border-radius: 12px;
   background: #fbfaf7;
@@ -420,10 +418,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transform: translate(-50%, -50%) rotate(var(--r, 0deg));
   will-change: transform;
 }
-.mini--excel { --r: -5deg; margin: -96px 0 0 -34px; z-index: 1; }
-.mini--bi { --r: 4deg; margin: -26px 0 0 42px; z-index: 2; }
-.mini--sql { --r: -2deg; margin: 66px 0 0 -20px; z-index: 3; }
-.mini--sap { --r: 6deg; margin: 128px 0 0 34px; z-index: 4; opacity: 0.96; }
+.mini--excel { --r: -6deg; top: 17%; left: 33%; z-index: 1; }
+.mini--bi { --r: 4deg; top: 39%; left: 63%; z-index: 2; }
+.mini--sql { --r: -3deg; top: 61%; left: 35%; z-index: 3; }
+.mini--sap { --r: 6deg; top: 84%; left: 61%; z-index: 4; }
 
 .mini-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .mini-t { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; }
@@ -489,7 +487,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .proj:nth-child(even) { --ry: -5deg; }
 .proj:hover { border-color: color-mix(in srgb, var(--on-vio) 40%, transparent); background: color-mix(in srgb, var(--on-vio) 8%, transparent); }
 .proj figure { overflow: hidden; border-radius: 8px; background: #0b0722; aspect-ratio: 16 / 9; }
-.proj figure img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.proj figure img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
 .proj:hover figure img { transform: scale(1.03); }
 .idx {
   font-family: var(--mono);

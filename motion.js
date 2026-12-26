@@ -69,7 +69,7 @@
     var ticking = false;
     function apply() {
       ticking = false;
-      var probe = 34;
+      var probe = 64;
       var current = null;
       sections.forEach(function (sec) {
         var r = sec.getBoundingClientRect();
