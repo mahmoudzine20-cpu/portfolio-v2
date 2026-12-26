@@ -280,7 +280,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: min(74vh, 620px);
+  height: min(78vh, 660px);
   margin: 0;
   pointer-events: none;
 }
@@ -780,7 +780,7 @@ html:not(.js) .meter i { width: var(--w); }
   .nav-pill a { padding: 6px 9px; font-size: 9.5px; }
   .bar-name { font-size: 10px; }
   .hero-name { font-size: min(16.3vw, calc((100vw - 40px) / 5.6)); }
-  .hero-figure { top: calc(50% + 48px); bottom: auto; height: 32vh; }
+  .hero-figure { top: calc(50% + 40px); bottom: auto; height: 34vh; }
   .lab--b, .lab--e { display: none; }
   .lab--a { top: 2%; }
   .lab--c { bottom: 20%; }

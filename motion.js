@@ -159,33 +159,43 @@
     var leanEl = fig.querySelector('picture') || fig;
 
     if (precise) {
-      var raf = 0, rx = 0, ry = 0, curX = 0, curY = 0;
-      function apply() {
-        raf = 0;
+      var raf = 0;
+      var rx = 0, ry = 0, curX = 0, curY = 0;   /* what is on screen */
+      var tRx = 0, tRy = 0, tX = 0, tY = 0;     /* what the pointer asks for */
+      function frame() {
+        rx += (tRx - rx) * 0.14;
+        ry += (tRy - ry) * 0.14;
+        curX += (tX - curX) * 0.14;
+        curY += (tY - curY) * 0.14;
         leanEl.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + curX.toFixed(1) + 'px,' + curY.toFixed(1) + 'px,0)';
+        var moving = Math.abs(tRx - rx) > 0.02 || Math.abs(tRy - ry) > 0.02 ||
+          Math.abs(tX - curX) > 0.08 || Math.abs(tY - curY) > 0.08;
+        raf = moving ? window.requestAnimationFrame(frame) : 0;
       }
+      function kick() { if (!raf) raf = window.requestAnimationFrame(frame); }
       stage.addEventListener('pointermove', function (ev) {
         if (ev.pointerType === 'touch') return;
         var r = stage.getBoundingClientRect();
         var nx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width / 2)));
         var ny = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-        ry = nx * 6 * amp;
-        rx = -ny * 4 * amp;
-        curX = nx * 8 * amp;
-        curY = ny * 5 * amp;
-        if (!raf) raf = window.requestAnimationFrame(apply);
+        tRy = nx * 6 * amp;
+        tRx = -ny * 4 * amp;
+        tX = nx * 8 * amp;
+        tY = ny * 5 * amp;
+        kick();
       }, { passive: true });
       stage.addEventListener('pointerleave', function () {
-        rx = 0; ry = 0; curX = 0; curY = 0;
-        if (!raf) raf = window.requestAnimationFrame(apply);
+        tRx = 0; tRy = 0; tX = 0; tY = 0;
+        kick();
       });
     }
 
     /* the idle float, so it is alive without a pointer */
     if (hasGsap && !calm) {
+      /* a short breath, not a hover: the shoes stay close to the ground line */
       gsap.to(fig, {
-        y: -10,
-        duration: 4.6,
+        y: -6,
+        duration: 5.4,
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1
