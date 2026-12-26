@@ -527,6 +527,74 @@
       .catch(function () {});
   }
 
+
+  /* ---------- more play: magnetic buttons, cards that lean, a marquee that reacts ---------- */
+  function magnetic() {
+    if (!precise) return;
+    var els = document.querySelectorAll('.hero-actions .btn, .header-actions .theme-toggle');
+    Array.prototype.forEach.call(els, function (el) {
+      var raf = 0, tx = 0, ty = 0;
+      function apply() {
+        raf = 0;
+        el.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
+      }
+      el.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType === 'touch') return;
+        var r = el.getBoundingClientRect();
+        tx = ((ev.clientX - (r.left + r.width / 2)) / r.width) * 12;
+        ty = ((ev.clientY - (r.top + r.height / 2)) / r.height) * 10;
+        if (!raf) raf = window.requestAnimationFrame(apply);
+      });
+      el.addEventListener('pointerleave', function () {
+        tx = 0;
+        ty = 0;
+        el.style.transform = '';
+      });
+    });
+  }
+
+  function tiltCards() {
+    if (!precise) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#projects .card'), function (card) {
+      var raf = 0, rx = 0, ry = 0;
+      card.classList.add('tilt');
+      function apply() {
+        raf = 0;
+        card.style.transform = 'perspective(900px) translateY(-3px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      }
+      card.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType === 'touch') return;
+        var r = card.getBoundingClientRect();
+        ry = ((ev.clientX - (r.left + r.width / 2)) / r.width) * 6;
+        rx = -((ev.clientY - (r.top + r.height / 2)) / r.height) * 5;
+        if (!raf) raf = window.requestAnimationFrame(apply);
+      });
+      card.addEventListener('pointerleave', function () {
+        rx = 0;
+        ry = 0;
+        card.style.transform = '';
+      });
+    });
+  }
+
+  function marqueePlay() {
+    var track = document.querySelector('.marquee-track');
+    if (!track) return;
+    var base = 38, cur = 0, target = 0, lastY = window.scrollY, raf = 0;
+    function frame() {
+      raf = 0;
+      cur += (target - cur) * 0.12;
+      track.style.animationDuration = Math.max(10, base - cur * 0.9).toFixed(1) + 's';
+      track.style.transform = 'skewX(' + (-cur * 0.08).toFixed(2) + 'deg)';
+    }
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      target = Math.max(-22, Math.min(22, (y - lastY) * 0.35));
+      lastY = y;
+      if (!raf) raf = window.requestAnimationFrame(frame);
+    }, { passive: true });
+  }
+
   /* ---------- go ---------- */
   startLenis();
   startCursor();
@@ -538,6 +606,9 @@
     try { statementScene(); } catch (e) {}
     try { scrollWork(); } catch (e) {}
     if (isHome) { try { startScene(); } catch (e) {} }
+    try { magnetic(); } catch (e) {}
+    try { tiltCards(); } catch (e) {}
+    try { marqueePlay(); } catch (e) {}
   }
 
   if (isHome) runIntro(startPage);
