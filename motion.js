@@ -595,6 +595,34 @@
     }, { passive: true });
   }
 
+  /* the portrait as a figure: it leans with the pointer and floats when idle */
+  function heroFigure() {
+    var hero = document.querySelector('.hero');
+    var inner = document.querySelector('.hero-figure-inner');
+    if (!hero || !inner || !precise) return;
+    var raf = 0, rx = 0, ry = 0;
+    function apply() {
+      raf = 0;
+      inner.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    }
+    hero.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch') return;
+      var r = hero.getBoundingClientRect();
+      var nx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      var ny = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      nx = Math.max(-1, Math.min(1, nx));
+      ny = Math.max(-1, Math.min(1, ny));
+      ry = nx * 7;
+      rx = -ny * 5;
+      if (!raf) raf = window.requestAnimationFrame(apply);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () {
+      rx = 0;
+      ry = 0;
+      if (!raf) raf = window.requestAnimationFrame(apply);
+    });
+  }
+
   /* ---------- go ---------- */
   startLenis();
   startCursor();
@@ -606,6 +634,7 @@
     try { statementScene(); } catch (e) {}
     try { scrollWork(); } catch (e) {}
     if (isHome) { try { startScene(); } catch (e) {} }
+    try { heroFigure(); } catch (e) {}
     try { magnetic(); } catch (e) {}
     try { tiltCards(); } catch (e) {}
     try { marqueePlay(); } catch (e) {}
