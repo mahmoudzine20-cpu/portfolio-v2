@@ -259,22 +259,27 @@
     var words = splitWords(title);
     gsap.set(words, { yPercent: 112, opacity: 0 });
 
+    /* words arrive in reading order: each one starts only after the previous has
+       landed, and the last is settled before the pin lets go */
     var pinned = window.matchMedia('(min-width: 900px)').matches;
-    gsap.to(words, {
-      yPercent: 0,
-      opacity: 1,
-      ease: 'power2.out',
-      stagger: 0.35,
-      duration: 1,
+    var step = 0.62;
+    var tl = gsap.timeline({
       scrollTrigger: {
         trigger: '.statement',
         start: pinned ? 'top top' : 'top 78%',
         end: pinned ? '+=70%' : 'bottom 55%',
         pin: pinned,
         pinSpacing: pinned,
-        scrub: 0.6,
-        anticipatePin: 1
+        scrub: 0.4,
+        anticipatePin: 1,
+        onUpdate: function (self) {
+          if (self.progress > 0.97) gsap.set(words, { yPercent: 0, opacity: 1 });
+        }
       }
+    });
+
+    words.forEach(function (w, i) {
+      tl.to(w, { yPercent: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, i * step);
     });
 
     /* a failed trigger must never leave the statement invisible */
