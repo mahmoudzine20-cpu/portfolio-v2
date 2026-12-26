@@ -1,424 +1,299 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahmoud Zain — Data Analyst</title>
-<meta name="description" content="Mahmoud Zain, data analyst. Excel, Power Query, SQL Server and Power BI: data cleaning, star-schema models and dashboards that turn messy data into clear answers.">
-<link rel="canonical" href="https://mahmoudzine20-cpu.github.io/portfolio-v2/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mahmoud Zain">
-<meta property="og:title" content="Mahmoud Zain &mdash; Data Analyst">
-<meta property="og:description" content="Excel, Power Query, SQL Server and Power BI: data cleaning, star-schema models and dashboards that turn messy data into clear answers.">
-<meta property="og:url" content="https://mahmoudzine20-cpu.github.io/portfolio-v2/">
-<meta property="og:image" content="assets/og-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mahmoud Zain, data analyst. Excel, Power Query, SQL Server and Power BI.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mahmoud Zain &mdash; Data Analyst">
-<meta name="twitter:description" content="Excel, Power Query, SQL Server and Power BI: data cleaning, star-schema models and dashboards that turn messy data into clear answers.">
-<meta name="twitter:image" content="assets/og-preview.jpg">
-<meta name="twitter:image:alt" content="Mahmoud Zain, data analyst. Excel, Power Query, SQL Server and Power BI.">
-<script>
-  /* Runs before first paint so a stored light choice never flashes dark. */
-  (function () {
-    document.documentElement.classList.add('js');
-    try {
-      if (localStorage.getItem('theme') === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    } catch (e) {}
-  })();
-  /* If the shared script never arrives, fall back to static content. */
-  window.addEventListener('load', function () {
-    if (!document.documentElement.hasAttribute('data-motion-ready')) {
-      document.documentElement.classList.remove('js');
-    }
-  });
-</script>
+<meta name="description" content="Mahmoud Zain, data analyst in Egypt. Warehouse and inventory operations by day, Excel, Power BI and SQL by night. Six dashboards built end to end.">
+<meta name="theme-color" content="#130c33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Mahmoud Zain</a>
-    <div class="header-actions">
-      <nav aria-label="Sections" id="site-nav">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <circle cx="12" cy="12" r="4.1"/>
-          <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.4 14.3A8.6 8.6 0 0 1 9.7 3.6a8.6 8.6 0 1 0 10.7 10.7Z"/>
-        </svg>
-      </button>
-      <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-        <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        </svg>
-        <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M6 6l12 12M18 6L6 18"/>
-        </svg>
-      </button>
-    </div>
+<!-- the intro: dot-matrix type over the violet grid, then it wipes away -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-grid"></div>
+  <div class="intro-mid">
+    <p class="intro-word is-first" data-word="1">By day</p>
+    <p class="intro-word" data-word="2">By night</p>
   </div>
-  <span class="read-progress" aria-hidden="true"></span>
+  <div class="intro-foot">
+    <span>Loading</span>
+    <span class="intro-bar"><i></i></span>
+    <span>Mahmoud Zain / Portfolio</span>
+  </div>
+</div>
+
+<header class="bar on-light" id="bar">
+  <a class="bar-id" href="#top">
+    <span class="mark" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="5.70 9.70 43.80 28.60" role="img" aria-label="MZ monogram"><g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 36 L8 12 L16 26 L24 12 L24 36"/><path d="M31.2 12 L47.2 12 L31.2 36 L47.2 36"/></g></svg>
+    </span>
+    <span class="bar-name">Mahmoud Zain</span>
+    <span class="bar-sep">/</span>
+    <span class="bar-meta">Portfolio 26 · 12 · 2026</span>
+  </a>
+
+  <nav class="nav-pill" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="bar-end">
+    <button class="ctrl" type="button" id="theme-toggle" aria-label="Switch theme">
+      <span class="ctrl-dot" aria-hidden="true"></span><span class="ctrl-txt">Light</span>
+    </button>
+    <a class="pill-btn" href="assets/Mahmoud-Zine-Data-Analyst-CV.pdf" download="Mahmoud-Zine-Data-Analyst-CV.pdf" type="application/pdf">CV</a>
+  </div>
 </header>
 
 <main id="top">
 
-  <section class="hero wrap">
-    <div class="hero-scene" id="hero-scene" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="eyebrow">Data Analyst</p>
-        <h1>Mahmoud <span class="grad">Zain</span></h1>
-        <p class="role-cycle"><span data-roles="Excel &amp; Power Query|SQL Server &amp; T-SQL|Power BI dashboards|Star-schema models">Excel &amp; Power Query</span></p>
-        <p class="lede">I build Excel, SQL and Power BI dashboards that turn messy data into clear answers.</p>
-        <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to junior data analyst roles</p>
-        <div class="hero-actions">
-          <a class="btn" href="#projects">View projects</a>
-          <a class="btn btn-ghost" href="https://github.com/mahmoudzine20-cpu" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost" href="assets/Mahmoud-Zine-Data-Analyst-CV.pdf" download="Mahmoud-Zine-Data-Analyst-CV.pdf" type="application/pdf">Download CV</a>
-        </div>
+  <!-- 00 hero: paper, contour lines, the name, the figure bleeding off the bottom -->
+  <section class="sec sec--light hero" data-surface="light">
+    <div class="band hero-band" aria-hidden="true">
+      <div class="band-track">
+        <span>Mahmoud Zain</span><span class="star">✳</span><span>Data analyst</span><span class="star">✳</span><span>By day by night</span><span class="star">✳</span>
+        <span>Mahmoud Zain</span><span class="star">✳</span><span>Data analyst</span><span class="star">✳</span><span>By day by night</span><span class="star">✳</span>
       </div>
-      <figure class="hero-photo is-cutout">
-        <div class="hero-figure">
-          <div class="hero-figure-inner">
-            <picture>
-              <source srcset="assets/hero-figure.webp" type="image/webp">
-              <img src="assets/hero-figure.png" alt="Mahmoud Zain" width="593" height="1079" fetchpriority="high">
-            </picture>
-          </div>
-        </div>
+    </div>
+
+    <div class="hero-stage">
+      <h1 class="hero-name display">Mahmoud Zain</h1>
+
+      <figure class="hero-figure">
+        <picture>
+          <source srcset="assets/hero-figure-suit.webp" type="image/webp">
+          <img src="assets/hero-figure-suit.png" alt="Mahmoud Zain in a black suit" width="295" height="1052" fetchpriority="high">
+        </picture>
       </figure>
+
+      <ul class="hero-labels">
+        <li class="lab lab--a"><span class="k">Living in</span><span class="v">Menoufia, EG</span></li>
+        <li class="lab lab--b"><span class="k">By day</span><span class="v">Warehouse &amp; SAP ERP</span></li>
+        <li class="lab lab--c"><span class="k">By night</span><span class="v">Excel · Power BI · SQL</span></li>
+        <li class="lab lab--d"><span class="k">Local time</span><span class="v" id="clock">--:--</span></li>
+        <li class="lab lab--e"><span class="k">Status</span><span class="v">Open to junior data roles</span></li>
+      </ul>
     </div>
 
-    <div class="stats" data-reveal>
-      <div class="stat">
+    <div class="hero-foot">
+      <p class="hero-lede">I build Excel, SQL and Power BI dashboards that turn messy data into clear answers.</p>
+      <a class="scroll-hint" href="#about"><span class="dot" aria-hidden="true"></span>Scroll</a>
+    </div>
+  </section>
+
+  <!-- 01 about: violet, one statement, three counters -->
+  <section class="sec sec--dark about" id="about" data-surface="dark">
+    <p class="kicker"><span class="num">01</span> About</p>
+    <p class="statement" data-reveal>Warehouse by day, data by night. I keep the stock records and the warehouse transactions in SAP ERP at Elaraby Group, and after hours I build the dashboards that make sense of them: Power Query to clean it, a star schema in SQL Server to hold it, Power BI to show it. Four years on the floor is where I learned where the numbers break.</p>
+    <div class="counters">
+      <div class="counter" data-reveal>
         <span class="stat-num" data-count="4" data-suffix="+">4+</span>
-        <span class="stat-label">years in warehouse and inventory operations</span>
+        <span class="cap">Years in warehouse and inventory operations</span>
       </div>
-      <div class="stat">
+      <div class="counter" data-reveal>
         <span class="stat-num" data-count="6">6</span>
-        <span class="stat-label">dashboards built end to end</span>
+        <span class="cap">Dashboards built end to end</span>
       </div>
-      <div class="stat">
+      <div class="counter" data-reveal>
         <span class="stat-num" data-count="17">17</span>
-        <span class="stat-label">T-SQL views in the SQL project</span>
+        <span class="cap">T-SQL views in the SQL project</span>
       </div>
     </div>
   </section>
 
-  <section class="statement" aria-labelledby="statement-title">
-    <div class="wrap statement-inner">
-      <p class="statement-kicker">How I work</p>
-      <h2 class="statement-title" id="statement-title"><span class="h2-line">Turning messy data</span> <span class="h2-line grad">into clear answers.</span></h2>
-      <p class="statement-note">Excel and Power Query to clean it, a star schema in SQL Server to hold it, Power BI to show it.</p>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="marquee-group"><span class="marquee-item">Excel</span><span class="marquee-item">Power Query</span><span class="marquee-item">SQL Server</span><span class="marquee-item">T-SQL</span><span class="marquee-item">Power BI</span><span class="marquee-item">Star schema</span><span class="marquee-item">Data cleaning</span><span class="marquee-item">KPI reporting</span><span class="marquee-item">Pivot tables</span><span class="marquee-item">DAX</span></span>
-      <span class="marquee-group"><span class="marquee-item">Excel</span><span class="marquee-item">Power Query</span><span class="marquee-item">SQL Server</span><span class="marquee-item">T-SQL</span><span class="marquee-item">Power BI</span><span class="marquee-item">Star schema</span><span class="marquee-item">Data cleaning</span><span class="marquee-item">KPI reporting</span><span class="marquee-item">Pivot tables</span><span class="marquee-item">DAX</span></span>
-    </div>
-  </div>
-
-  <section id="about" class="wrap section">
-    <h2 data-reveal><span class="h2-line">About me</span><span class="h2-line grad">and how I got here</span></h2>
-    <div class="about-grid">
-    <figure class="about-photo" data-reveal>
-      <img src="assets/mahmoud-about.jpg" alt="Mahmoud Zain" width="800" height="1039">
-    </figure>
-    <p data-reveal>I graduated in 2026 with a Very Good grade in Management Information Systems from the Higher Institute of Computers and Information in Tanta. I have more than four years of experience in warehouse and inventory operations at Elaraby Group. In the spare-parts warehouse, I use SAP ERP to maintain stock records and process warehouse transactions, and I prepare stock and inventory-movement reports. I use Excel for analysis and reporting, and Power Query to clean and transform data; I also count stock and compare physical quantities with system records. I am looking for roles in junior data analysis, reporting, inventory analysis, or accounting support.</p>
-    </div>
-  </section>
-
-  <section id="experience" class="wrap section section--tint">
-    <h2 data-reveal><span class="h2-line">Experience</span><span class="h2-line grad">in the warehouse</span></h2>
-    <div class="project-grid">
-      <article class="card" data-reveal>
-        <div class="card-body">
-          <h3>Warehouse Operations Specialist, Spare Parts Warehouse</h3>
-          <p class="desc">Elaraby Group | 2021–Present</p>
-          <ul class="experience-bullets">
-            <li>Update spare-parts records and enter warehouse transactions in SAP ERP each day.</li>
-            <li>Prepare reports on inventory movement and stock for operational follow-up.</li>
-            <li>Count stock and investigate differences between physical quantities and system records.</li>
-            <li>Use Excel to organize, analyze, and report inventory data.</li>
-            <li>Keep warehouse documents and inventory records accurate.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="card" data-reveal>
-        <div class="card-body">
-          <h3>Maintenance Technician</h3>
-          <p class="desc">Elaraby Group | Earlier role</p>
-          <ul class="experience-bullets">
-            <li>Supported maintenance work while following quality and safety procedures.</li>
-            <li>Coordinated with operations teams to help resolve technical issues.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section id="projects" class="wrap section">
-    <h2 data-reveal><span class="h2-line">Six projects</span><span class="h2-line grad">built end to end</span></h2>
-    <div class="project-grid">
-
-      <article class="card" data-reveal>
-        <a class="shot" href="nilebasket.html">
-          <img src="assets/nilebasket-home.jpg" alt="Cover page of the NileBasket sales report: the headline Where the revenue actually comes from, four page descriptions and KPI cards for net revenue, baskets, average basket and revenue per unit." width="967" height="544" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>NileBasket Markets — Sales Performance</h3>
-          <ul class="story">
-            <li><span class="story-label">Problem</span>A 12-store grocery chain's sales sat in one flat point-of-sale extract of about 20,000 rows, so nothing showed whether the business was growing, when demand happened, what sold, or who was buying.</li>
-            <li><span class="story-label">What I did</span>Cleaned the extract in Power Query down to 19,435 valid line items, modeled a star schema with date, product, store, customer and channel dimensions, kept measures in separate KPI, ratio, ranking and time-intelligence tables, and built a five-page Power BI report with a custom theme and a designed cover page.</li>
-            <li><span class="story-label">Result</span>44.2% of revenue is walk-in trade and the top five customers are under 1%, so loyalty is not the growth lever &mdash; timing is, with 17:00 to 21:00 carrying 42.1% of revenue and Ramadan days running 22.7% higher.</li>
-          </ul>
-          <ul class="tools">
-            <li>Power BI</li>
-            <li>DAX</li>
-            <li>Power Query</li>
-            <li>Star schema</li>
-          </ul>
-          <div class="card-links">
-            <a class="repo-link" href="nilebasket.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
-            <a class="repo-link" href="https://github.com/mahmoudzine20-cpu/nilebasket-sales-dashboard" target="_blank" rel="noopener">Repository <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-reveal>
-        <a class="shot" href="retail-sales.html">
-          <img src="assets/retail-sales-analysis.png" alt="Retail sales Power BI dashboard showing KPI cards, a monthly sales trend against last year, sales by category, a region matrix and a store type donut chart." width="1402" height="678" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Retail Sales Analysis Dashboard</h3>
-          <ul class="story">
-            <li><span class="story-label">Problem</span>A retail chain's 2025 sales sat in one flat table, so nothing showed which categories, regions or store types drove growth against last year.</li>
-            <li><span class="story-label">What I did</span>Modeled a star schema (one fact table, four dimensions) and built a one-page Power BI report: KPI cards, monthly sales against last year, a category ranking, a region matrix with YoY % and a store-type donut.</li>
-            <li><span class="story-label">Result</span>Reads 4,545M EGP at a 24% profit margin and 15.99% growth, with Electronics at about half of all sales and every region up 15% to 17%.</li>
-          </ul>
-          <ul class="tools">
-            <li>Power BI</li>
-            <li>Star schema</li>
-            <li>YoY analysis</li>
-          </ul>
-          <div class="card-links">
-            <a class="repo-link" href="retail-sales.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
-            <a class="repo-link" href="https://github.com/mahmoudzine20-cpu/retail-sales-analysis-power-bi-dashboard" target="_blank" rel="noopener">Repository <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-reveal>
-        <a class="shot" href="customer-churn.html">
-          <img src="assets/customer-churn-analytics.png" alt="Customer churn Power BI dashboard with churn KPI cards, churn rate by service calls, churn categories, a state map, top churn reasons and churn by age group." width="826" height="655" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Customer Churn Analytics</h3>
-          <ul class="story">
-            <li><span class="story-label">Problem</span>A subscription business could see that customers were leaving, but not who was leaving or why, so retention work had no target.</li>
-            <li><span class="story-label">What I did</span>Built a one-page Power BI report on customer-level data: six measures for churn and revenue, then churn broken down by service calls, category, reason, state on a map and age group, with contract, state and group slicers.</li>
-            <li><span class="story-label">Result</span>Puts churn at 26.86% (1,796 of 6,687 customers) and shows the rate climbing from 8.9% at zero service calls to over 87% at three, with competitor offers the largest category at 44.82%.</li>
-          </ul>
-          <ul class="tools">
-            <li>Power BI</li>
-            <li>DAX measures</li>
-            <li>Azure Maps</li>
-          </ul>
-          <div class="card-links">
-            <a class="repo-link" href="customer-churn.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
-            <a class="repo-link" href="https://github.com/mahmoudzine20-cpu/Customer-Churn-Analytics" target="_blank" rel="noopener">Repository <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-reveal>
-        <a class="shot" href="pizza-powerbi-sql.html">
-          <img src="assets/pizza-sales-powerbi.jpg" alt="Pizza sales Power BI dashboard with KPI cards for average order value, total revenue, pizzas sold, total orders and pizzas per order, daily and monthly order trend lines, share of sales by pizza category and by size, and quantity sold by category." width="700" height="464" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Pizza Sales Dashboard (Power BI + SQL)</h3>
-          <ul class="story">
-            <li><span class="story-label">Problem</span>A pizza shop's order data needed the questions a manager asks first, and the aggregation had to be reusable rather than rebuilt inside the report.</li>
-            <li><span class="story-label">What I did</span>Wrote the whole aggregation layer as 17 T-SQL views in SQL Server (KPIs, weekday and month trends, share of total by category and size, top and bottom five by revenue, quantity and orders), then built a two-page Power BI report that only reads those views.</li>
-            <li><span class="story-label">Result</span>Shows 817.86K in revenue across 21K orders, split evenly across the four categories (23.68% to 26.91%), with The Thai Chicken Pizza leading at 43.43K against The Brie Carre at 11.59K.</li>
-          </ul>
-          <ul class="tools">
-            <li>Power BI</li>
-            <li>SQL Server</li>
-            <li>T-SQL</li>
-          </ul>
-          <div class="card-links">
-            <a class="repo-link" href="pizza-powerbi-sql.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
-            <a class="repo-link" href="https://github.com/mahmoudzine20-cpu/Pizza-Sales-PowerBI-SQL-Dashboard" target="_blank" rel="noopener">Repository <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-reveal>
-        <a class="shot" href="pizza-excel.html">
-          <img src="assets/pizza-sales.jpg" alt="Pizza Sales Excel dashboard with KPI cards for total sales, quantity, orders and customers, sales by category doughnut, pizza size pie, monthly and weekday order charts, and top and bottom 5 best-selling pizzas." width="1170" height="533" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Pizza Sales Excel Dashboard</h3>
-          <ul class="story">
-            <li><span class="story-label">Problem</span>A pizza shop's orders sat across four related tables and the raw rows carried inconsistent types and text, so nothing could be read at a glance.</li>
-            <li><span class="story-label">What I did</span>Cleaned and typed the data in Power Query, modeled a star schema in Power Pivot with DAX measures, then built one dashboard page from pivot tables with category and size slicers and a date timeline.</li>
-            <li><span class="story-label">Result</span>Reports $8,436 in sales across 499 orders, with large pizzas at 48% of sales, June the peak month at 54 orders and Friday the busiest day at 91.</li>
-          </ul>
-          <ul class="tools">
-            <li>Excel</li>
-            <li>Power Query</li>
-            <li>Power Pivot</li>
-            <li>DAX</li>
-          </ul>
-          <div class="card-links">
-            <a class="repo-link" href="pizza-excel.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
-            <a class="repo-link" href="https://github.com/mahmoudzine20-cpu/Pizza-Sales-Excel-Dashboard" target="_blank" rel="noopener">Repository <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-reveal>
-        <a class="shot" href="techhub-sales.html">
-          <img src="assets/techhub-sales.jpg" alt="TechHub Sales Analytics Excel dashboard with KPI cards for total sales, quantity, orders and customers, sales by category doughnut, monthly orders trend, top 5 product sales, sales versus quantity by product, and sales by governorate." width="1170" height="541" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>TechHub Sales Analytics</h3>
-          <ul class="story">
-            <li><span class="story-label">Problem</span>A year of sales data arrived as separate customer, product and monthly order files, with mixed date formats, inconsistent casing, text in numeric fields and missing values.</li>
-            <li><span class="story-label">What I did</span>Cleaned and combined every file in Power Query, including rebuilding broken dates from the file name and the date parts, modeled a star schema in Power Pivot with a calendar table, and built an Excel dashboard with slicers and a timeline.</li>
-            <li><span class="story-label">Result</span>Reports $101.1M in sales from 19,594 orders and 108,120 units, with Clothing the top category at 29% of revenue and the five governorates within about 2.3M of each other.</li>
-          </ul>
-          <ul class="tools">
-            <li>Excel</li>
-            <li>Power Query (M)</li>
-            <li>Power Pivot</li>
-            <li>Slicers &amp; timeline</li>
-          </ul>
-          <div class="card-links">
-            <a class="repo-link" href="techhub-sales.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
-            <a class="repo-link" href="https://github.com/mahmoudzine20-cpu/TechHub-Sales-Analytics-Excel-Dashboard" target="_blank" rel="noopener">Repository <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="skills" class="wrap section section--tint">
-    <h2 data-reveal><span class="h2-line">Tools I use</span><span class="h2-line grad">to find the signal</span></h2>
+  <!-- 02 skills: violet, the groups on the left, a stack of UI cards on the right -->
+  <section class="sec sec--dark skills" id="skills" data-surface="dark">
+    <p class="kicker"><span class="num">02</span> What I work with</p>
     <div class="skills-grid">
-      <div class="skill-group" data-reveal>
-        <h3>Spreadsheets</h3>
-        <ul>
-          <li>Excel</li>
-          <li>Power Query</li>
-          <li>Power Pivot</li>
-          <li>Pivot Tables</li>
-          <li>Pivot Charts</li>
-          <li>Slicers &amp; timeline</li>
-          <li>DAX measures</li>
-          <li>XLOOKUP</li>
-          <li>SUMIFS</li>
-        </ul>
+      <div class="skill-list">
+        <div class="skill-group" data-reveal>
+          <h3>Spreadsheets</h3>
+          <p>Excel · Power Query · Power Pivot · Pivot tables · Slicers &amp; timeline · DAX measures · XLOOKUP · SUMIFS</p>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h3>Business intelligence</h3>
+          <p>Power BI Desktop · Dashboard design · KPI reporting · Year-over-year analysis</p>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h3>Data work</h3>
+          <p>SQL Server · T-SQL · Star schema modelling · Calendar tables · Data cleaning · Data visualisation · Python</p>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h3>ERP &amp; operations</h3>
+          <p>SAP ERP · SAP MM · Inventory control · Stock counts and reconciliation · Movement reporting · Accounting support</p>
+        </div>
       </div>
-      <div class="skill-group" data-reveal>
-        <h3>Business intelligence</h3>
-        <ul>
-          <li>Power BI Desktop</li>
-          <li>Dashboard design</li>
-          <li>KPI reporting</li>
-          <li>Year-over-year analysis</li>
-        </ul>
-      </div>
-      <div class="skill-group" data-reveal>
-        <h3>Data work</h3>
-        <ul>
-          <li>Data cleaning</li>
-          <li>Data types &amp; validation</li>
-          <li>Star schema modeling</li>
-          <li>Calendar tables</li>
-          <li>Data visualization</li>
-          <li>SQL</li>
-          <li>SQL Server</li>
-          <li>T-SQL</li>
-          <li>Python</li>
-        </ul>
-      </div>
-      <div class="skill-group" data-reveal>
-        <h3>ERP and operations</h3>
-        <ul>
-          <li>SAP ERP</li>
-          <li>SAP MM</li>
-          <li>Inventory control</li>
-          <li>Inventory movement reporting</li>
-          <li>Stock counts and reconciliation</li>
-          <li>Accounting support</li>
-        </ul>
+
+      <div class="stack" aria-hidden="true">
+        <div class="mini mini--excel">
+          <div class="mini-top"><span class="mini-t">Sales_2025.xlsx</span><span class="mini-dot"></span></div>
+          <div class="sheet">
+            <div class="row head"><i>Store</i><i>Net</i><i>Var</i></div>
+            <div class="row"><i>Nasr City</i><i>1.24M</i><i>+12%</i></div>
+            <div class="row"><i>Zamalek</i><i>980K</i><i>+8%</i></div>
+            <div class="row"><i>Dokki</i><i>742K</i><i>-3%</i></div>
+            <div class="row"><i>Maadi</i><i>651K</i><i>+21%</i></div>
+          </div>
+        </div>
+
+        <div class="mini mini--bi">
+          <div class="mini-top"><span class="mini-t">Revenue</span><span class="mini-dot"></span></div>
+          <p class="big">44.2<span>%</span></p>
+          <p class="mini-cap">Walk-in trade</p>
+          <div class="bars"><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:44%"></i><i style="--h:96%"></i><i style="--h:70%"></i><i style="--h:52%"></i></div>
+        </div>
+
+        <div class="mini mini--sql">
+          <div class="mini-top"><span class="mini-t">query_07.sql</span><span class="mini-dot"></span></div>
+          <pre><span class="kw">SELECT</span> d.month,
+       <span class="kw">SUM</span>(f.net) <span class="kw">AS</span> net
+<span class="kw">FROM</span> fact_sales f
+<span class="kw">JOIN</span> dim_date d
+  <span class="kw">ON</span> d.id = f.date_id
+<span class="kw">GROUP BY</span> d.month;</pre>
+        </div>
+
+        <div class="mini mini--sap">
+          <div class="mini-top"><span class="mini-t">MB51 · movements</span><span class="mini-dot"></span></div>
+          <div class="sap">
+            <div><span>Goods receipt</span><b>1,284</b></div>
+            <div><span>Goods issue</span><b>1,109</b></div>
+            <div><span>Count variance</span><b class="ok">0.4%</b></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="wrap section closing">
-    <h2 data-reveal><span class="h2-line">Let&#39;s make</span><span class="h2-line grad">something useful</span></h2>
-    <div class="contact-list">
-
-      <div class="contact-row" data-reveal>
-        <div>
-          <p class="label">Email</p>
-          <a href="mailto:mahmoudzine20@gmail.com">mahmoudzine20@gmail.com</a>
-        </div>
+  <!-- 03 work: the band, then the six projects in perspective -->
+  <section class="sec sec--dark work" id="work" data-surface="dark">
+    <div class="band work-band" aria-hidden="true">
+      <div class="band-track band-track--slow">
+        <span>Work</span><span class="star">✳</span><span>Six dashboards</span><span class="star">✳</span><span>End to end</span><span class="star">✳</span>
+        <span>Work</span><span class="star">✳</span><span>Six dashboards</span><span class="star">✳</span><span>End to end</span><span class="star">✳</span>
       </div>
-
-      <div class="contact-row" data-reveal>
-        <div>
-          <p class="label">LinkedIn</p>
-          <a href="https://www.linkedin.com/in/mahmoud-zine-2003b638b" target="_blank" rel="noopener">linkedin.com/in/mahmoud-zine-2003b638b</a>
-        </div>
-      </div>
-
-      <div class="contact-row" data-reveal>
-        <div>
-          <p class="label">GitHub</p>
-          <a href="https://github.com/mahmoudzine20-cpu" target="_blank" rel="noopener">github.com/mahmoudzine20-cpu</a>
-        </div>
-      </div>
-
     </div>
+
+    <p class="kicker"><span class="num">03</span> Selected work</p>
+
+    <div class="work-grid">
+      <a class="proj" href="nilebasket.html" data-reveal>
+        <span class="idx">01</span>
+        <figure><img src="assets/nilebasket-home.jpg" alt="Cover page of the NileBasket sales report with its headline and four KPI cards." width="967" height="544" loading="lazy"></figure>
+        <h3>NileBasket Markets — Sales Performance</h3>
+        <p class="res">44.2% of revenue is walk-in trade and the top five customers are under 1%, so timing is the lever: 17:00 to 21:00 carries 42.1% of revenue.</p>
+        <ul class="tools"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Star schema</li></ul>
+      </a>
+
+      <a class="proj" href="retail-sales.html" data-reveal>
+        <span class="idx">02</span>
+        <figure><img src="assets/retail-sales-analysis.png" alt="Retail sales dashboard showing revenue, profit margin and growth by region." width="967" height="544" loading="lazy"></figure>
+        <h3>Retail Sales Analysis Dashboard</h3>
+        <p class="res">Reads 4,545M EGP at a 24% profit margin and 15.99% growth, with Electronics at about half of all sales and every region up 15% to 17%.</p>
+        <ul class="tools"><li>Power BI</li><li>Star schema</li><li>YoY analysis</li></ul>
+      </a>
+
+      <a class="proj" href="customer-churn.html" data-reveal>
+        <span class="idx">03</span>
+        <figure><img src="assets/customer-churn-analytics.png" alt="Customer churn dashboard showing churn rate and the reasons customers leave." width="967" height="544" loading="lazy"></figure>
+        <h3>Customer Churn Analytics</h3>
+        <p class="res">Puts churn at 26.86% (1,796 of 6,687 customers) and shows the rate climbing from 8.9% at zero service calls to over 87% at three.</p>
+        <ul class="tools"><li>Power BI</li><li>DAX measures</li><li>Azure Maps</li></ul>
+      </a>
+
+      <a class="proj" href="pizza-powerbi-sql.html" data-reveal>
+        <span class="idx">04</span>
+        <figure><img src="assets/pizza-sales-powerbi.jpg" alt="Pizza sales dashboard in Power BI with revenue, orders and category split." width="967" height="544" loading="lazy"></figure>
+        <h3>Pizza Sales Dashboard — Power BI + SQL</h3>
+        <p class="res">Shows 817.86K in revenue across 21K orders, split evenly across four categories, with The Thai Chicken Pizza leading at 43.43K.</p>
+        <ul class="tools"><li>Power BI</li><li>SQL Server</li><li>T-SQL</li></ul>
+      </a>
+
+      <a class="proj" href="pizza-excel.html" data-reveal>
+        <span class="idx">05</span>
+        <figure><img src="assets/pizza-sales.jpg" alt="Pizza sales dashboard built in Excel with pivot charts and slicers." width="967" height="544" loading="lazy"></figure>
+        <h3>Pizza Sales Excel Dashboard</h3>
+        <p class="res">Reports $8,436 in sales across 499 orders, with large pizzas at 48% of sales, June the peak month and Friday the busiest day.</p>
+        <ul class="tools"><li>Excel</li><li>Power Query</li><li>Power Pivot</li></ul>
+      </a>
+
+      <a class="proj" href="techhub-sales.html" data-reveal>
+        <span class="idx">06</span>
+        <figure><img src="assets/techhub-sales.jpg" alt="TechHub sales analytics dashboard with revenue by category and governorate." width="967" height="544" loading="lazy"></figure>
+        <h3>TechHub Sales Analytics</h3>
+        <p class="res">Reports $101.1M in sales from 19,594 orders and 108,120 units, with Clothing the top category at 29% of revenue.</p>
+        <ul class="tools"><li>Excel</li><li>Power Query (M)</li><li>Slicers</li></ul>
+      </a>
+    </div>
+  </section>
+
+  <!-- 04 experience: paper, three columns with bars -->
+  <section class="sec sec--light exp" id="experience" data-surface="light">
+    <p class="kicker"><span class="num">04</span> Experience &amp; education</p>
+    <div class="exp-grid">
+      <div class="exp-head" aria-hidden="true">
+        <span>Role</span><span>Company</span><span>Years</span>
+      </div>
+      <article class="exp-col" data-reveal>
+        <h3>Warehouse Operations Specialist</h3>
+        <p class="co">Elaraby Group · Spare parts warehouse</p>
+        <p class="yrs">2021 — Now</p>
+        <p class="note">SAP ERP stock records, warehouse transactions, inventory movement and stock reports, counts and reconciliation.</p>
+        <span class="meter" aria-hidden="true"><i style="--w:92%"></i></span>
+      </article>
+      <article class="exp-col" data-reveal>
+        <h3>Maintenance Technician</h3>
+        <p class="co">Elaraby Group</p>
+        <p class="yrs">Earlier</p>
+        <p class="note">Maintenance work under quality and safety procedures, coordinating with operations teams on technical issues.</p>
+        <span class="meter" aria-hidden="true"><i style="--w:34%"></i></span>
+      </article>
+      <article class="exp-col" data-reveal>
+        <h3>BSc, Management Information Systems</h3>
+        <p class="co">Higher Institute of Computers and Information Technology, Tanta</p>
+        <p class="yrs">2026 · Very Good</p>
+        <p class="note">Management information systems, databases and business analysis, applied to reporting and dashboard work.</p>
+        <span class="meter" aria-hidden="true"><i style="--w:100%"></i></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 contact: violet, the rows, then the name band at the bottom edge -->
+  <section class="sec sec--dark contact" id="contact" data-surface="dark">
+    <p class="kicker"><span class="num">05</span> Contact</p>
+    <h2 class="contact-title display">Start a<br>conversation</h2>
+    <ul class="contact-rows">
+      <li data-reveal><span class="k">Email</span><a href="mailto:mahmoudzine20@gmail.com">mahmoudzine20@gmail.com</a></li>
+      <li data-reveal><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/mahmoud-zine-2003b638b" target="_blank" rel="noopener">linkedin.com/in/mahmoud-zine-2003b638b</a></li>
+      <li data-reveal><span class="k">GitHub</span><a href="https://github.com/mahmoudzine20-cpu" target="_blank" rel="noopener">github.com/mahmoudzine20-cpu</a></li>
+      <li data-reveal><span class="k">CV</span><a href="assets/Mahmoud-Zine-Data-Analyst-CV.pdf" download="Mahmoud-Zine-Data-Analyst-CV.pdf" type="application/pdf">Download the ATS CV (PDF)</a></li>
+    </ul>
+
+    <div class="band contact-band" aria-hidden="true">
+      <div class="band-track band-track--slow">
+        <span>Mahmoud Zain</span><span class="star">✳</span><span>Mahmoud Zain</span><span class="star">✳</span>
+        <span>Mahmoud Zain</span><span class="star">✳</span><span>Mahmoud Zain</span><span class="star">✳</span>
+      </div>
+    </div>
+
+    <p class="foot-note">Mahmoud Zain · Menoufia, Egypt · 2026 · Handwritten HTML, CSS and a little JavaScript</p>
   </section>
 
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Mahmoud Zain. Built with plain HTML and CSS, hosted on GitHub Pages.</p>
-  </div>
-</footer>
 
 <script src="site.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 <script src="motion.js" defer></script>
-
 </body>
 </html>
