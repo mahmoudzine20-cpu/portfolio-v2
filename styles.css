@@ -1342,21 +1342,30 @@ html.has-cursor .card { cursor: none; }
 }
 
 /* the cut-out portrait: no ring, no plate, no circle. The figure is the shape,
-   so the shadow follows the silhouette instead of a frame. Drop the PNG in and
-   add class "is-cutout" to .hero-photo; nothing else needs to change. */
+   so the shadow follows the silhouette instead of a frame, and it is anchored to
+   the bottom of its box because the crop ends at mid-thigh. */
+.hero-photo.is-cutout {
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+}
+
 .hero-photo.is-cutout img {
-  width: clamp(240px, 30vw, 400px);
-  height: auto;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: clamp(300px, 46vh, 440px);
   aspect-ratio: auto;
   object-fit: contain;
   border-radius: 0;
   background: none;
   box-shadow: none;
-  filter: drop-shadow(0 24px 30px var(--shadow));
+  filter: drop-shadow(0 22px 28px var(--shadow));
 }
 
 @media (max-width: 780px) {
-  .hero-photo.is-cutout img { width: clamp(180px, 46vw, 240px); }
+  .hero-photo.is-cutout { justify-self: start; }
+  .hero-photo.is-cutout img { height: clamp(220px, 38vh, 300px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
